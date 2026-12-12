@@ -33,6 +33,7 @@ A test directory contains:
 | `expected.png`     | the reference output, created on the first run          |
 | `cpugpu.maxpix`    | max tolerated CPU/GPU pixel difference                  |
 | `CONFIG`           | optional, one extra `darktable-cli` conf option per line|
+| `OPTIONS`          | optional, one extra `darktable-cli` option per line, overriding the defaults (e.g. `--hq false`)|
 | `README`           | optional, first line is a label shown next to the test  |
 | `test.sh`          | optional, replaces the default driver, returns 0 if OK  |
 

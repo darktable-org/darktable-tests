@@ -251,6 +251,15 @@ for dir in $TESTS; do
         done < $dir/CONFIG
     fi
 
+    # Read optional OPTIONS file, darktable-cli options placed after the
+    # default ones so that they override them (e.g. --hq false)
+    options=""
+    if [[ -f $dir/OPTIONS ]]; then
+        while read -r optstr; do
+            options+=" $optstr"
+        done < $dir/OPTIONS
+    fi
+
     # Read option README, add first line as hint message
     label="$dir"
     if [[ -f $dir/README ]]; then
@@ -341,7 +350,7 @@ for dir in $TESTS; do
             export OMP_THREAD_LIMIT=4
 
             call $dir cpu $GDB_CLI $CLI --width 2048 --height 2048 \
-                 --hq true --apply-custom-presets false \
+                 --hq true --apply-custom-presets false $options \
                  "$TEST_IMAGES/$IMAGE" "$TEST.xmp" output.png \
                  --core --disable-opencl $CORE_OPTIONS $config
 
@@ -353,7 +362,7 @@ for dir in $TESTS; do
                 echo "To reproduce and debug:"
                 echo cd $(pwd)\; \
                     gdb --args $CLI --width 2048 --height 2048 \
-                         --hq true --apply-custom-presets false \
+                         --hq true --apply-custom-presets false $options \
                          "$TEST_IMAGES/$IMAGE" "$TEST.xmp" output.png \
                          --core --disable-opencl $CORE_OPTIONS $config
             fi
@@ -367,7 +376,7 @@ for dir in $TESTS; do
                 fi
 
                 call $dir gpu $GDB_CLI_CL $CLI --width 2048 --height 2048 \
-                     --hq true --apply-custom-presets false \
+                     --hq true --apply-custom-presets false $options \
                      "$TEST_IMAGES/$IMAGE" "$TEST.xmp" output-cl.png \
                      --core $CORE_OPTIONS $config $DIFFSTAT_OPTION
                 res=$((res + $?))
@@ -378,7 +387,7 @@ for dir in $TESTS; do
                     echo "To reproduce and debug:"
                     echo cd $(pwd)\; \
                          gdb --args $CLI --width 2048 --height 2048 \
-                         --hq true --apply-custom-presets false \
+                         --hq true --apply-custom-presets false $options \
                          "$TEST_IMAGES/$IMAGE" "$TEST.xmp" output-cl.png \
                          --core $CORE_OPTIONS $config
                 fi
